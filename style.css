@@ -1,0 +1,535 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffb6c1 0%, #ff69b4 70%, #ff1493 100%);
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      padding: 1rem;
+      animation: bodyGlow 8s infinite alternate;
+    }
+    @keyframes bodyGlow {
+      0% { filter: brightness(1); }
+      100% { filter: brightness(1.05); }
+    }
+
+    /* floating hearts background – enhanced */
+    .hearts-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .float-heart {
+      position: absolute; color: rgba(255,255,255,0.5); font-size: 1.2rem;
+      user-select: none; pointer-events: none; 
+      animation: floatUp linear infinite, twinkle 3s ease-in-out infinite alternate;
+      opacity: 0.6; text-shadow: 0 0 8px rgba(255,200,230,0.8);
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg) scale(0.8); opacity: 0.2; }
+      50% { opacity: 0.9; }
+      100% { transform: translateY(-20vh) rotate(360deg) scale(1.5); opacity: 0; }
+    }
+    @keyframes twinkle {
+      0% { filter: drop-shadow(0 0 3px #ffaacc); }
+      100% { filter: drop-shadow(0 0 15px #ffddee); }
+    }
+
+    /* main card – with entrance animation */
+    .valentine-card {
+      position: relative; z-index: 10;
+      background: rgba(255,255,255,0.75); backdrop-filter: blur(12px);
+      border-radius: 48px; box-shadow: 0 25px 45px rgba(0,0,0,0.2), 0 0 0 2px rgba(255,255,255,0.5) inset;
+      max-width: 600px; width: 100%; padding: 2.5rem 2rem; text-align: center;
+      transition: transform 0.2s, box-shadow 0.3s;
+      animation: cardRise 0.9s cubic-bezier(0.12, 0.71, 0.33, 1) forwards;
+      transform-origin: center;
+    }
+    @keyframes cardRise {
+      0% { opacity: 0; transform: scale(0.9) translateY(40px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .valentine-card:hover {
+      transform: scale(1.01) translateY(-5px);
+      box-shadow: 0 30px 55px rgba(180, 50, 90, 0.3), 0 0 0 3px rgba(255,255,255,0.8) inset;
+    }
+
+    .big-heart {
+      font-size: 5rem; color: #ff3366;
+      filter: drop-shadow(0 8px 12px rgba(255,51,102,0.4));
+      animation: heartbeat 1.8s ease-in-out infinite, floatHeart 4s ease-in-out infinite;
+      margin-bottom: 0.5rem; display: inline-block;
+    }
+    @keyframes heartbeat {
+      0% { transform: scale(1); } 15% { transform: scale(1.2); } 30% { transform: scale(1.1); }
+      45% { transform: scale(1.3); } 70% { transform: scale(1); } 100% { transform: scale(1); }
+    }
+    @keyframes floatHeart {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    h1 { font-size: 2.2rem; font-weight: 600; color: #a1224b; margin: 0.5rem 0 0.3rem; text-shadow: 2px 2px 0 rgba(255,255,255,0.5); }
+    
+    .editable-name {
+      display: inline-block; min-width: 100px; border-bottom: 2px dashed rgba(170,50,100,0.4);
+      cursor: text; transition: 0.2s; padding: 0 4px; font-weight: 700; color: #b32d5c;
+    }
+    .editable-name:hover { 
+      border-bottom: 2px dashed #ff7799; 
+      background: rgba(255,255,255,0.3); 
+      border-radius: 8px; 
+      animation: wiggle 0.3s ease;
+    }
+    .editable-name:focus { 
+      outline: none; 
+      border-bottom: 3px solid #ff3366; 
+      background: rgba(255,255,255,0.6); 
+      border-radius: 8px 8px 0 0;
+      animation: glowPulse 1s infinite;
+    }
+    @keyframes wiggle { 0%,100%{ transform: rotate(0deg); } 25%{ transform: rotate(2deg); } 75%{ transform: rotate(-2deg); } }
+    @keyframes glowPulse { 0%{ box-shadow: 0 0 0 0 #ff99bb; } 50%{ box-shadow: 0 0 10px 3px #ff99bb; } }
+
+    .greeting-message {
+      font-size: 1.3rem; color: #4a2b36; margin: 1rem 0 0.5rem; font-style: italic;
+      background: rgba(255,240,245,0.6); padding: 0.6rem 1.2rem; border-radius: 60px; display: inline-block;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      animation: softPulse 3s infinite;
+    }
+    @keyframes softPulse { 0%{ background: rgba(255,240,245,0.6); } 50%{ background: rgba(255,220,235,0.8); } }
+
+    .reasons-box {
+      background: rgba(255,255,255,0.7); border-radius: 40px; padding: 1.5rem 1.2rem;
+      margin: 1.8rem 0 1.5rem; border: 1px solid white; box-shadow: 0 8px 20px rgba(255,80,120,0.2);
+      transition: box-shadow 0.3s;
+    }
+    .reasons-box:has(#newReasonBtn:active) { animation: reasonPop 0.2s; }
+    @keyframes reasonPop { 0%{ transform: scale(1); } 50%{ transform: scale(1.02); box-shadow: 0 15px 30px #ff99bb; } }
+
+    .reason-text {
+      font-size: 1.7rem; font-weight: 600; color: #cc3f66; line-height: 1.4; min-height: 4rem;
+      display: flex; align-items: center; justify-content: center; gap: 10px; word-break: break-word;
+    }
+    .reason-text i { color: #ff4466; font-size: 2rem; opacity: 0.8; animation: heartBeatSmall 2s infinite; }
+    @keyframes heartBeatSmall { 0%,100%{ transform: scale(1); } 25%{ transform: scale(1.2); } 40%{ transform: scale(1); } }
+
+    /* button styles with fresh animations */
+    .heart-btn, .rose-btn, .memories-btn {
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative; overflow: hidden;
+    }
+    .heart-btn::after, .rose-btn::after, .memories-btn::after {
+      content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0;
+      border-radius: 50%; background: rgba(255,255,255,0.6); transform: translate(-50%, -50%);
+      transition: width 0.4s, height 0.4s; z-index: 0;
+    }
+    .heart-btn:hover::after, .rose-btn:hover::after, .memories-btn:hover::after {
+      width: 250px; height: 250px;
+    }
+    .heart-btn i, .rose-btn i, .memories-btn i { position: relative; z-index: 2; }
+
+    .heart-btn {
+      background: white; border: none; border-radius: 50px; padding: 1rem 2rem; font-size: 1.3rem;
+      font-weight: 600; color: #d64161; display: inline-flex; align-items: center; justify-content: center;
+      gap: 12px; margin: 0.8rem 0 1.2rem; box-shadow: 0 8px 16px rgba(210,70,100,0.3), 0 2px 0 0 #ffeef2 inset;
+      cursor: pointer; transition: all 0.2s; border: 1px solid #ffb0c3;
+    }
+    .heart-btn:hover { 
+      background: #fff0f3; transform: translateY(-5px) scale(1.05); 
+      box-shadow: 0 18px 28px rgba(200,50,90,0.4); 
+    }
+    .heart-btn i { font-size: 1.6rem; color: #ff3366; transition: transform 0.2s; }
+    .heart-btn:hover i { transform: scale(1.3) rotate(5deg); }
+
+    .rose-btn {
+      background: #ffe4ec; border: 2px solid #ff99bb; border-radius: 50px; padding: 0.9rem 2rem;
+      font-size: 1.2rem; font-weight: 600; color: #b3305a; display: inline-flex; align-items: center;
+      justify-content: center; gap: 12px; margin: 0.5rem 0 1.2rem; box-shadow: 0 6px 12px rgba(210,70,100,0.2);
+      cursor: pointer; transition: all 0.25s;
+    }
+    .rose-btn:hover { 
+      background: #ffd9e6; transform: scale(1.07) translateY(-4px); 
+      border-color: #ff3388; box-shadow: 0 16px 24px rgba(200,40,90,0.3);
+    }
+    .rose-btn i { color: #ff3377; font-size: 1.5rem; animation: gentleWobble 3s infinite ease-in-out; }
+    @keyframes gentleWobble { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(8deg); } 75% { transform: rotate(-6deg); } }
+
+    .memories-btn {
+      background: #fff0f5; border: 2px solid #ffa5c3; border-radius: 50px; padding: 0.9rem 2rem;
+      font-size: 1.2rem; font-weight: 600; color: #b34266; display: inline-flex; align-items: center;
+      justify-content: center; gap: 12px; margin: 0.2rem 0 1.5rem; box-shadow: 0 6px 12px rgba(190,70,100,0.15);
+      cursor: pointer; transition: all 0.25s;
+    }
+    .memories-btn:hover { 
+      background: #ffe4ee; transform: scale(1.07) translateY(-4px); 
+      border-color: #ff80aa; box-shadow: 0 18px 28px rgba(210,60,100,0.3);
+    }
+    .memories-btn i { color: #cc5577; font-size: 1.4rem; }
+
+    .signature { font-size: 1.3rem; color: #3e1f2b; margin-top: 0.8rem; border-top: 2px solid rgba(255,255,255,0.8); padding-top: 1.2rem; }
+    .signature .editable-name { font-size: 1.7rem; font-weight: 800; color: #b32d5c; margin-top: 0.2rem; }
+
+    .valentine-date { 
+      font-size: 1.1rem; color: #a0526a; margin-top: 0.8rem; letter-spacing: 1px;
+      animation: dateFade 3s infinite alternate;
+    }
+    @keyframes dateFade { 0%{ opacity: 0.8; } 100%{ opacity: 1; text-shadow: 0 0 5px #ffa5c3; } }
+
+    .edit-hint { 
+      font-size: 0.9rem; color: #bc5a74; background: rgba(255,220,230,0.6); display: inline-block; 
+      padding: 0.3rem 1.2rem; border-radius: 40px; margin-top: 0.2rem; backdrop-filter: blur(2px);
+      animation: hintSlide 5s infinite;
+    }
+    @keyframes hintSlide { 0%,100%{ transform: translateX(0); } 50%{ transform: translateX(6px); } }
+
+    /* modal styles (enhanced) */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.3); backdrop-filter: blur(6px); display: flex;
+      align-items: center; justify-content: center; z-index: 1000; opacity: 0;
+      visibility: hidden; transition: 0.3s; padding: 1rem;
+    }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal-card {
+      background: rgba(255,250,245,0.95); backdrop-filter: blur(16px); border-radius: 56px;
+      max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2.5rem 2rem;
+      box-shadow: 0 35px 60px rgba(180,40,80,0.3), 0 0 0 3px #fff9f2 inset; text-align: center;
+      position: relative; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .active .modal-card { transform: scale(1); animation: modalPop 0.3s; }
+    @keyframes modalPop { 0%{ transform: scale(0.8); } 100%{ transform: scale(1); } }
+
+    .close-modal {
+      position: absolute; top: 20px; right: 25px; background: none; border: none;
+      font-size: 2rem; color: #b34b6b; cursor: pointer; transition: transform 0.2s; line-height: 1; padding: 5px;
+    }
+    .close-modal:hover { transform: scale(1.3) rotate(90deg); color: #ff3366; }
+
+    .rose-animation { 
+      font-size: 6rem; color: #ff4488; margin-bottom: 0.5rem; 
+      filter: drop-shadow(0 10px 15px rgba(255,60,120,0.5)); 
+      animation: roseFloat 3s infinite alternate, roseGlow 2.4s infinite, spinSlow 10s infinite linear;
+      display: inline-block; 
+    }
+    @keyframes spinSlow { 0%{ transform: rotate(0deg); } 100%{ transform: rotate(360deg); } }
+    @keyframes roseFloat { 0% { transform: translateY(0) rotate(-3deg); } 100% { transform: translateY(-15px) rotate(3deg); } }
+    @keyframes roseGlow { 0%,100% { filter: drop-shadow(0 5px 10px #ff99bb); } 50% { filter: drop-shadow(0 20px 30px #ff4477); } }
+
+    .modal-quote { 
+      font-size: 1.6rem; font-weight: 600; color: #a12d55; margin: 1.2rem 0 1rem; line-height: 1.5; 
+      background: rgba(255,220,235,0.5); padding: 1.2rem; border-radius: 40px; border: 1px solid white;
+      animation: quoteBreath 3s infinite;
+    }
+    @keyframes quoteBreath { 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.02); background: rgba(255,210,230,0.7); } }
+
+    .modal-footer-note { font-size: 1.2rem; color: #b3506a; margin-top: 1rem; font-style: italic; }
+
+    .gallery-title { font-size: 2.2rem; color: #ac3f60; margin-bottom: 1.5rem; font-weight: 600; text-shadow: 2px 2px 0 rgba(255,230,240,0.8); }
+    
+    .memories-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.2rem; margin: 1.5rem 0 0.5rem;
+    }
+    .memory-item {
+      background: rgba(255,255,255,0.7); backdrop-filter: blur(4px); border-radius: 30px; padding: 1.2rem 0.8rem 1rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem; border: 2px solid rgba(255,200,220,0.8);
+      box-shadow: 0 8px 16px rgba(200,70,100,0.15); transition: all 0.25s; cursor: pointer; position: relative;
+    }
+    .memory-item:hover { 
+      transform: scale(1.06) translateY(-6px); 
+      background: white; border-color: #ff99bb; 
+      box-shadow: 0 18px 28px rgba(220,60,120,0.3);
+    }
+
+    .memory-thumb {
+      width: 100%; height: 110px; object-fit: cover; border-radius: 20px;
+      border: 3px solid white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 6px;
+      transition: transform 0.3s;
+    }
+    .memory-item:hover .memory-thumb { transform: scale(0.98); }
+
+    .memory-label { font-size: 1.1rem; font-weight: 600; color: #a5355a; background: rgba(255,220,230,0.5); padding: 0.3rem 1rem; border-radius: 50px; width: 100%; }
+    .memory-desc { font-size: 0.9rem; color: #b35f79; font-style: italic; margin-bottom: 4px; }
+
+    .upload-photo-btn {
+      margin-top: 4px; background: rgba(255,220,230,0.8); border: 1px solid #ffa5c3; border-radius: 30px;
+      padding: 0.3rem 0.8rem; font-size: 0.8rem; color: #b34266; display: inline-flex; align-items: center;
+      gap: 6px; cursor: pointer; transition: 0.2s; backdrop-filter: blur(2px);
+    }
+    .upload-photo-btn:hover { background: #ffe4ee; border-color: #ff6699; transform: scale(1.1); }
+    .upload-photo-btn i { font-size: 0.9rem; color: #cc5577; }
+
+    .image-modal-card { max-width: 600px; text-align: center; padding: 2rem 1.5rem 1.8rem; }
+    .memory-image { 
+      width: 100%; max-height: 50vh; object-fit: cover; border-radius: 40px; border: 4px solid white; 
+      box-shadow: 0 15px 30px rgba(160,50,80,0.25); margin: 0.5rem 0 1rem;
+      animation: softZoom 0.4s;
+    }
+    @keyframes softZoom { 0%{ opacity: 0; transform: scale(0.9); } 100%{ opacity: 1; transform: scale(1); } }
+    .image-caption { font-size: 1.4rem; font-weight: 600; color: #ac3f60; background: rgba(255,255,255,0.6); padding: 0.8rem 1.5rem; border-radius: 60px; display: inline-block; margin-top: 0.8rem; }
+
+    @media (max-width:450px) {
+      .valentine-card { padding: 1.8rem 1rem; }
+      h1 { font-size: 1.9rem; }
+      .reason-text { font-size: 1.4rem; }
+      .memories-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+      .memory-thumb { height: 90px; }
+    }
+
+    /* sparkle effect */
+    .sparkle-effect {
+      position: fixed; pointer-events: none; width: 20px; height: 20px;
+      background: radial-gradient(circle, #ffddee, #ff99bb); border-radius: 50%;
+      z-index: 9999; animation: sparkleFade 0.5s forwards;
+    }
+    @keyframes sparkleFade {
+      0% { transform: scale(0.5); opacity: 1; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+
+    /* ---------- CAPYBARA LOADER (from Uiverse.io by Novaxlo) ---------- */
+    .capybaraloader {
+      width: 14em;
+      height: 10em;
+      position: relative;
+      z-index: 1;
+      --color: rgb(204, 125, 45);
+      --color2: rgb(83, 56, 28);
+      transform: scale(0.75);
+      margin: 0 auto;
+    }
+    .capybara {
+      width: 100%;
+      height: 7.5em;
+      position: relative;
+      z-index: 1;
+    }
+    .loader {
+      width: 100%;
+      height: 2.5em;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .capy {
+      width: 85%;
+      height: 100%;
+      background: linear-gradient(var(--color), 90%, var(--color2));
+      border-radius: 45%;
+      position: relative;
+      z-index: 1;
+      animation: movebody 1s linear infinite;
+    }
+    .capyhead {
+      width: 7.5em;
+      height: 7em;
+      bottom: 0em;
+      right: 0em;
+      position: absolute;
+      background-color: var(--color);
+      z-index: 3;
+      border-radius: 3.5em;
+      box-shadow: -1em 0em var(--color2);
+      animation: movebody 1s linear infinite;
+    }
+    .capyear {
+      width: 2em;
+      height: 2em;
+      background: linear-gradient(-45deg, var(--color), 90%, var(--color2));
+      top: 0em;
+      left: 0em;
+      border-radius: 100%;
+      position: absolute;
+      overflow: hidden;
+      z-index: 3;
+    }
+    .capyear:nth-child(2) {
+      left: 5em;
+      background: linear-gradient(25deg, var(--color), 90%, var(--color2));
+    }
+    .capyear2 {
+      width: 100%;
+      height: 1em;
+      background-color: var(--color2);
+      bottom: 0em;
+      left: 0.5em;
+      border-radius: 100%;
+      position: absolute;
+      transform: rotate(-45deg);
+    }
+    .capymouth {
+      width: 3.5em;
+      height: 2em;
+      background-color: var(--color2);
+      position: absolute;
+      bottom: 0em;
+      left: 2.5em;
+      border-radius: 50%;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0.5em;
+    }
+    .capylips {
+      width: 0.25em;
+      height: 0.75em;
+      border-radius: 100%;
+      transform: rotate(-45deg);
+      background-color: var(--color);
+    }
+    .capylips:nth-child(2) {
+      transform: rotate(45deg);
+    }
+    .capyeye {
+      width: 2em;
+      height: 0.5em;
+      background-color: var(--color2);
+      position: absolute;
+      bottom: 3.5em;
+      left: 1.5em;
+      border-radius: 5em;
+      transform: rotate(45deg);
+    }
+    .capyeye:nth-child(4) {
+      transform: rotate(-45deg);
+      left: 5.5em;
+      width: 1.75em;
+    }
+    .capyleg {
+      width: 6em;
+      height: 5em;
+      bottom: 0em;
+      left: 0em;
+      position: absolute;
+      background: linear-gradient(var(--color), 95%, var(--color2));
+      z-index: 2;
+      border-radius: 2em;
+      animation: movebody 1s linear infinite;
+    }
+    .capyleg2 {
+      width: 1.75em;
+      height: 3em;
+      bottom: 0em;
+      left: 3.25em;
+      position: absolute;
+      background: linear-gradient(var(--color), 80%, var(--color2));
+      z-index: 2;
+      border-radius: 0.75em;
+      box-shadow: inset 0em -0.5em var(--color2);
+      animation: moveleg 1s linear infinite;
+    }
+    .capyleg2:nth-child(3) {
+      width: 1.25em;
+      left: 0.5em;
+      height: 2em;
+      animation: moveleg2 1s linear infinite 0.075s;
+    }
+
+    @keyframes moveleg {
+      0% {
+        transform: rotate(-45deg) translateX(-5%);
+      }
+      50% {
+        transform: rotate(45deg) translateX(5%);
+      }
+      100% {
+        transform: rotate(-45deg) translateX(-5%);
+      }
+    }
+
+    @keyframes moveleg2 {
+      0% {
+        transform: rotate(45deg);
+      }
+      50% {
+        transform: rotate(-45deg);
+      }
+      100% {
+        transform: rotate(45deg);
+      }
+    }
+
+    @keyframes movebody {
+      0% {
+        transform: translateX(0%);
+      }
+      50% {
+        transform: translateX(2%);
+      }
+      100% {
+        transform: translateX(0%);
+      }
+    }
+
+    .loaderline {
+      width: 50em;
+      height: 0.5em;
+      border-top: 0.5em dashed var(--color2);
+      animation: moveline 10s linear infinite;
+    }
+
+    @keyframes moveline {
+      0% {
+        transform: translateX(0%);
+        opacity: 0%;
+      }
+      5% {
+        opacity: 100%;
+      }
+      95% {
+        opacity: 100%;
+      }
+      100% {
+        opacity: 0%;
+        transform: translateX(-70%);
+      }
+    }
+    /* center the loader below card */
+    .loader-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      width: 100%;
+      z-index: 10;
+      position: relative;
+    }
+
+    /* Loading overlay */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #ffb6c1 0%, #ff69b4 70%, #ff1493 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    .main-content {
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .main-content.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }

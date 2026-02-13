@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JiRo&YuEi❤️ · with capybara loader</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+ 
+</head>
+<body>
+  <!-- LOADING OVERLAY -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loader-wrapper">
+      <div class="capybaraloader">
+        <div class="capybara">
+          <div class="capyhead">
+            <div class="capyear">
+              <div class="capyear2"></div>
+            </div>
+            <div class="capyear"></div>
+            <div class="capymouth">
+              <div class="capylips"></div>
+              <div class="capylips"></div>
+            </div>
+            <div class="capyeye"></div>
+            <div class="capyeye"></div>
+          </div>
+          <div class="capyleg"></div>
+          <div class="capyleg2"></div>
+          <div class="capyleg2"></div>
+          <div class="capy"></div>
+        </div>
+        <div class="loader">
+          <div class="loaderline"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mainContent" class="main-content hidden">
+    <div class="hearts-bg" id="heartBackground"></div>
+
+    <main class="valentine-card">
+    <i class="fas fa-heart big-heart"></i>
+    <h1>
+      Happy Valentine's Day,<br>
+      <span class="editable-name" contenteditable="true" id="girlfriendName" spellcheck="false">O EiEi</span> ❤️
+    </h1>
+    <div class="greeting-message">
+      <i class="fas fa-heart" style="font-size: 1.1rem; color: #ff4466;"></i>
+      អូនឯងល្មមឈប់ខឹង ឈប់គិតច្រើនម្នាក់ឯងអីខ្លះហើយ😒
+      <i class="fas fa-heart" style="font-size: 1.1rem; color: #ff4466;"></i>
+    </div>
+
+    <div class="reasons-box">
+      <div class="reason-text" id="reasonDisplay">
+        <i class="fas fa-heart" style="font-size: 2rem;"></i>
+        <span id="reasonSpan">ស្នាមញញឹមដ៏ស្រស់ស្អាតរបស់អូន</span>
+      </div>
+    </div>
+
+    <button class="heart-btn" id="newReasonBtn">
+      <i class="fas fa-heart"></i> ចុចដើម្បីអានអូន x10<i class="fas fa-heart"></i>
+    </button>
+
+    <button class="rose-btn" id="surpriseRoseBtn">
+      <i class="fas fa-rose"></i> ចុចបើកមើលហូវអូន 🌹 <i class="fas fa-rose"></i>
+    </button>
+
+    <button class="memories-btn" id="memoriesBtn">
+      <i class="fas fa-camera-retro"></i> Memories យើងហូចុចបើកមើល <i class="fas fa-heart"></i>
+    </button>
+
+    <div class="signature">
+      <div>With all my love,</div>
+      <span class="editable-name" contenteditable="true" id="yourName" spellcheck="false">JiRo&YuEi</span>
+    </div>
+    <div class="valentine-date">
+      <i class="far fa-calendar-heart"></i> February 13, <span id="currentYear">2026</span> <i class="far fa-heart"></i>
+    </div>
+    <div class="edit-hint">
+      <i class="fas fa-pencil-alt"></i> យើងស្រលាញ់គ្នារហូត
+    </div>
+  </main>
+  </div> <!-- end mainContent -->
+
+  <!-- ROSE MODAL -->
+  <div class="modal-overlay" id="roseModal">
+    <div class="modal-card">
+      <button class="close-modal" id="closeRoseModalBtn">&times;</button>
+      <div class="rose-animation"><i class="fas fa-rose"></i></div>
+      <div class="modal-quote">
+        <i class="fas fa-heart"></i> I wish you a lifetime of smiles,<br> I'm sorry for every tiny storm,<br> and thank you for coming into my life. <i class="fas fa-heart"></i>
+      </div>
+      <div class="modal-footer-note">You make everything beautiful 🌹</div>
+    </div>
+  </div>
+
+  <!-- MEMORIES GALLERY MODAL with actual images -->
+  <div class="modal-overlay" id="memoriesModal">
+    <div class="modal-card">
+      <button class="close-modal" id="closeMemoriesModalBtn">&times;</button>
+      <div class="gallery-title"><i class="fas fa-heart" style="color: #ff6688;"></i> Our precious memories <i class="fas fa-heart" style="color: #ff6688;"></i></div>
+      <div class="memories-grid" id="memoriesGrid">
+        <div class="memory-item" data-label="First selfie" data-desc="so much laughter">
+          <img class="memory-thumb" src="./img/IMG_4363.JPG" alt="First selfie">
+          <span class="memory-label">First selfie</span>
+          <span class="memory-desc">so much laughter</span>
+          <div class="upload-photo-btn" title="Replace with your own photo"><i class="fas fa-upload"></i> change</div>
+        </div>
+        <div class="memory-item" data-label="First pizza night" data-desc="extra cheese, extra love">
+          <img class="memory-thumb" src="./img/IMG_8622.JPG" alt="Pizza night">
+          <span class="memory-label">First pizza night</span>
+          <span class="memory-desc">extra cheese, extra love</span>
+          <div class="upload-photo-btn" title="Replace with your own photo"><i class="fas fa-upload"></i> change</div>
+        </div>
+        <div class="memory-item" data-label="Sunset walk" data-desc="hand in hand">
+          <img class="memory-thumb" src="./img/photo_2026-02-13_19-35-34.jpg" alt="Sunset walk">
+          <span class="memory-label">Sunset walk</span>
+          <span class="memory-desc">hand in hand</span>
+          <div class="upload-photo-btn" title="Replace with your own photo"><i class="fas fa-upload"></i> change</div>
+        </div>
+        <div class="memory-item" data-label="First I love you" data-desc="still gives me chills">
+          <img class="memory-thumb" src="./img/IMG_4355.JPG" alt="Romantic moment">
+          <span class="memory-label">First “I love you”</span>
+          <span class="memory-desc">still gives me chills</span>
+          <div class="upload-photo-btn" title="Replace with your own photo"><i class="fas fa-upload"></i> change</div>
+        </div>
+        <div class="memory-item" data-label="Birthday together" data-desc="your smile was the gift">
+          <img class="memory-thumb" src="./img/photo_2026-02-13_19-35-46.jpg" alt="Birthday">
+          <span class="memory-label">Birthday together</span>
+          <span class="memory-desc">your smile was the gift</span>
+          <div class="upload-photo-btn" title="Replace with your own photo"><i class="fas fa-upload"></i> change</div>
+        </div>
+        <div class="memory-item" data-label="First trip" data-desc="adventure begins">
+          <img class="memory-thumb" src="./img/IMG_8947.JPG" alt="First trip">
+          <span class="memory-label">First trip</span>
+          <span class="memory-desc">adventure begins</span>
+          <div class="upload-photo-btn" title="Replace with your own photo"><i class="fas fa-upload"></i> change</div>
+        </div>
+      </div>
+      <div class="modal-footer-note" style="margin-top: 1.5rem;">✨ឃើញហេឡូវអត់ ✨</div>
+    </div>
+  </div>
+
+  <!-- IMAGE VIEW MODAL -->
+  <div class="modal-overlay" id="imageViewModal">
+    <div class="modal-card image-modal-card">
+      <button class="close-modal" id="closeImageViewBtn">&times;</button>
+      <img class="memory-image" id="modalImage" src="" alt="Memory">
+      <div class="image-caption" id="modalImageLabel"></div>
+      <div class="image-sub" id="modalImageDesc"></div>
+    </div>
+  </div>
+
+  <input type="file" id="memoryImageUpload" accept="image/*" style="display: none;">
+  <script src="./srcipt.js"></script>
+
+</body>
+</html>
